@@ -457,6 +457,17 @@ body {
  * Both are anchors styled as a subtle, neutral button (matching .share-btn),
  * so they read as calm actions that do not compete with the answer.
  */
+
+/* Row holding the "Need help?" link, centered in the gap between the main
+ * content (.stage) and the footer. Symmetric vertical padding gives it
+ * breathing room above and below so it reads as floating between the two. */
+.need-help-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-block: 1.5rem;
+}
+
 .need-help,
 .back-button {
   display: inline-block;
