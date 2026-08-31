@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Should You Be Working?</title>
+    <!-- Prevents the dark-mode flash of white when navigating between pages. -->
+    <script>
+      // Set the theme before first paint to avoid a flash of the wrong theme when
+      // navigating between pages. Mirrors the app's resolve order: a valid stored
+      // theme wins, else the OS color-scheme preference. Fully guarded so storage
+      // or matchMedia failures never break the page. The module controllers later
+      // re-apply the same theme (no visible change).
+      (function () {
+        try {
+          var theme = null;
+          try {
+            var raw = localStorage.getItem("sybw:preferences");
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              if (parsed && (parsed.theme === "light" || parsed.theme === "dark")) {
+                theme = parsed.theme;
+              }
+            }
+          } catch (e) { /* ignore storage/parse errors */ }
+          if (!theme) {
+            theme =
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.dataset.theme = theme;
+        } catch (e) { /* leave the CSS default */ }
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main id="app" class="app">
+      <!-- Top bar: holds the top-right theme toggle. The emoji shown is set by
+           the controller at runtime (renderThemeToggle); the default here
+           matches the light default (🌙 = "switch to dark"). -->
+      <div class="topbar">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Toggle light and dark theme"
+          title="Toggle theme"
+        >🌙</button>
+      </div>
+
+      <!-- Stage: the centered main content (question + answer + notices + hint). -->
+      <div class="stage">
+        <!-- Timestamp line above the question. The controller sets its text at
+             runtime; this default is a sensible placeholder. -->
+        <p id="timestamp" class="timestamp" aria-live="polite">The time is unknown. So.</p>
+
+        <!-- Persistent question, shown as the page title above the answer. -->
+        <h1 class="question">Should you be working?</h1>
+
+        <!-- Display_Area: presents the current message (Requirement 2). -->
+        <section id="display-area" class="display-area" aria-live="polite">
+          <p id="message" class="message"></p>
+        </section>
+
+        <!-- Notice regions for graceful-degradation indications. -->
+        <div class="notices" role="status" aria-live="polite">
+          <!-- Timezone could not be determined (Requirement 1.5). -->
+          <p id="timezone-notice" class="notice notice--timezone" hidden>
+            The selected timezone could not be resolved.
+          </p>
+          <!-- Preference could not be saved (Requirement 7.3). -->
+          <p id="save-notice" class="notice notice--save" hidden>
+            Your preference could not be saved.
+          </p>
+        </div>
+
+        <p class="hint">
+          Press <kbd class="kbd">space</kbd> or click.
+        </p>
+
+        <!-- Link to the /needhelp page. A plain anchor to the pretty URL; the
+             controller excludes it from the page-click "new message" handler so
+             clicking it navigates cleanly without a flash of a new message. -->
+        <a href="/needhelp" id="need-help" class="need-help">Need help?</a>
+      </div>
+
+      <!-- Footer: the share section plus the (hidden) timezone control. -->
+      <footer class="footer">
+        <!-- Share: pick a forced answer (Yes/No), then Share copies/shares the
+             current URL with ?answer=yes|no. The controller drives the button
+             states and status feedback. -->
+        <div id="share" class="share">
+          <span class="share__label">Send to a friend with the answer</span>
+          <div class="share__answers" role="group" aria-label="Forced answer to share">
+            <button type="button" id="answer-yes" class="answer-btn" data-answer="yes" aria-pressed="false">Yes</button>
+            <button type="button" id="answer-no" class="answer-btn" data-answer="no" aria-pressed="false">No</button>
+          </div>
+          <span class="share__arrow" aria-hidden="true">→</span>
+          <button type="button" id="share-button" class="share-btn">Share</button>
+          <!-- Transient confirmation, e.g. "Link copied!" (Requirement: share feedback). Hidden by default. -->
+          <span id="share-status" class="share__status" role="status" aria-live="polite" hidden></span>
+        </div>
+
+        <!-- Timezone control: kept in the DOM (the controller populates and
+             reads it) but hidden from view (control--hidden). -->
+        <div class="controls">
+          <label class="control control--hidden" for="timezone-select">
+            <span class="control__label">Timezone</span>
+            <!-- Populated at runtime from the TimezoneProvider (task 7.2). -->
+            <select id="timezone-select" class="control__input"></select>
+          </label>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,340 @@
+{
+  "pbtResults": {
+    "2.3 Write property test: weekday outside window evaluates to OUT_OF_HOURS": {
+      "status": "passed",
+      "lastRunTimestamp": 1788186026566
+    },
+    "2.5 Write property test: unresolvable timezone yields OUT_OF_HOURS with indication": {
+      "status": "passed",
+      "lastRunTimestamp": 1788186027215
+    },
+    "3.3 Write property test: an empty pool produces no phrase": {
+      "status": "passed",
+      "lastRunTimestamp": 1788186434307
+    },
+    "3.2 Write property test: selected message matches the working-hours state": {
+      "status": "passed",
+      "lastRunTimestamp": 1788186435408
+    },
+    "4.2 Write property test: preference resolution is total and respects precedence": {
+      "status": "passed",
+      "lastRunTimestamp": 1788186441957
+    }
+  },
+  "executionHistory": {
+    "1.1 Set up Vite vanilla-ts project and test tooling": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182069457
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182079418
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182763096
+      }
+    ],
+    "1.2 Define core types and interfaces": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182069854
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182766684
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182897452
+      }
+    ],
+    "1.3 Define static message pools and fallback message": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182069912
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182901948
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788183796355
+      }
+    ],
+    "2.1 Implement `evaluateSchedule(now, timezone)`": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182069954
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182903413
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788183795303
+      }
+    ],
+    "3.1 Implement `selectMessage(pool, current, random)` and `poolForState`": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182069978
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182904346
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788183799160
+      }
+    ],
+    "4.1 Implement `resolvePreferences(raw, browserTimezone, isValidTimezone)`": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182070020
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182905921
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788183797754
+      }
+    ],
+    "5. Checkpoint - Ensure all core tests pass": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182070059
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788184374883
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788184698825
+      }
+    ],
+    "6.1 Implement Clock and RandomSource adapters": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182070090
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182906822
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788183800158
+      }
+    ],
+    "6.2 Implement PreferenceStore adapter over localStorage": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182070134
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788183804496
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788184053244
+      }
+    ],
+    "6.4 Implement TimezoneProvider adapter": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182070162
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788183805365
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788184054432
+      }
+    ],
+    "7.1 Build the HTML structure and theme styling": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182070195
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788184064832
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788184347502
+      }
+    ],
+    "7.2 Implement rendering helpers": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182070236
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788184702920
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788184806946
+      }
+    ],
+    "7.4 Implement controller initial load sequence": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182070277
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788184812364
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788185047038
+      }
+    ],
+    "7.5 Wire event listeners for new-message, timezone, and theme changes": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182070309
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788185052335
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788185534049
+      }
+    ],
+    "8. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182070340
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788185538686
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788185764525
+      }
+    ],
+    "10. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788182070373
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788185769232
+      },
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788185773611
+      }
+    ],
+    "2. Implement the Schedule_Evaluator (pure core)": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788183795327
+      }
+    ],
+    "1. Scaffold project and define core types and static data": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788183796379
+      }
+    ],
+    "4. Implement preference resolution (pure core)": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788183797779
+      }
+    ],
+    "3. Implement the Message_Selector (pure core)": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788183799179
+      }
+    ],
+    "6. Implement impure adapters": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788184054454
+      }
+    ],
+    "7. Implement UI controller and rendering": [
+      {
+        "executionId": "d91c2f92-4a3a-4bc6-8a60-f7c2d0d05e76",
+        "chatSessionId": "sess_d41e4aa9-dfce-4486-90a8-1a605887f1ec",
+        "timestamp": 1788185534074
+      }
+    ]
+  }
+}

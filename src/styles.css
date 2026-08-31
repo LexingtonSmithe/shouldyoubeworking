@@ -1,0 +1,546 @@
+/*
+ * Theme styling for Should You Be Working?
+ *
+ * Themes are defined with CSS custom properties. The light theme lives on
+ * :root as the default (Requirement 6.4). The dark theme overrides those
+ * variables under [data-theme="dark"] on the root element; the controller
+ * switches themes by setting document.documentElement.dataset.theme
+ * (Requirements 6.1, 6.2, 6.3).
+ */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #f5f5f4;
+  --color-surface: #ffffff;
+  --color-text: #1c1917;
+  --color-text-muted: #57534e;
+  --color-border: #d6d3d1;
+  --color-notice-bg: #fef3c7;
+  --color-notice-text: #92400e;
+  --color-accent: #d6d3d1;
+
+  /* Yes = green, No = red (Requirement: answer color coding). */
+  --color-yes: #16a34a;
+  --color-yes-contrast: #ffffff;
+  --color-no: #dc2626;
+  --color-no-contrast: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #1c1917;
+  --color-surface: #292524;
+  --color-text: #f5f5f4;
+  --color-text-muted: #a8a29e;
+  --color-border: #44403c;
+  --color-notice-bg: #422006;
+  --color-notice-text: #fcd34d;
+  --color-accent: #44403c;
+
+  /* Slightly brighter Yes/No for dark backgrounds. */
+  --color-yes: #22c55e;
+  --color-yes-contrast: #052e13;
+  --color-no: #ef4444;
+  --color-no-contrast: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+body {
+  display: flex;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/*
+ * App layout: a full-height column. The .stage holds the main content and
+ * grows to fill the available space (centering the question + answer), while
+ * the footer sits at the bottom of the viewport.
+ */
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+/*
+ * Top bar: a full-width row that parks the theme toggle in the top-right
+ * corner. As the first child of the flex-column `.app` it sits above the
+ * stage; because `.stage { flex: 1 }` the stage still fills the rest and keeps
+ * the question/answer centered.
+ */
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.25rem 0.25rem 0;
+}
+
+/*
+ * Help page top bar: spreads the Back link (left) and theme toggle (right) so
+ * the Back link is always visible without scrolling, regardless of book-list
+ * length. Overrides the base `.topbar` justify-content: flex-end.
+ */
+.topbar--help {
+  justify-content: space-between;
+  align-items: center;
+}
+
+/*
+ * Theme toggle: an emoji icon button. Transparent by default with a subtle
+ * hover background and an accessible focus ring.
+ */
+.theme-toggle {
+  cursor: pointer;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  transition: background-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-surface);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+/* Timestamp line above the question: understated, muted. */
+.timestamp {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.3;
+}
+
+/* Emphasis within the timestamp line. */
+.timestamp b {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.timestamp u {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Persistent question, moderate size so the answer visually dominates. */
+.question {
+  margin: 0;
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  line-height: 1.2;
+}
+
+/*
+ * A FIXED height (not min-height) is essential here. The `.stage` is a
+ * vertically-centered flex column, so its children are re-centered whenever
+ * their heights change. The JS fitter renders long messages at a smaller
+ * font (shorter line box) and short messages at the full size (taller line
+ * box); with a variable height the stack would re-center and the message
+ * would visibly jump as it changes. Locking the height keeps the vertical
+ * space constant so the centered layout never shifts. The value scales on the
+ * same viewport basis (`vw`) as the message's `clamp(2.5rem, 10vw, 6rem)`
+ * font, and its max (8rem) comfortably contains the tallest line (~7.8rem at
+ * line-height 1.3) without clipping.
+ */
+.display-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(4rem, 13vw, 8rem);
+  width: 100%;
+  max-width: 40rem;
+  /* A little vertical breathing room so the large text never hugs the edge. */
+  padding-block: 0.15em;
+  /* Safety net: the JS fitter keeps the answer on one line, so clip only
+   * horizontally to stop a pre-fit overflow from widening the layout. Using
+   * `clip` (instead of `hidden`) avoids forcing a scrollbar on the paired
+   * axis, and `overflow-y: visible` lets descenders render fully. */
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+/*
+ * The answer: large and bold so it is the focal point of the page. The base
+ * (maximum) size is exposed as a custom property so the JS fitter can reset to
+ * it before measuring, then scale down via an inline font-size when a long
+ * phrase would not fit on one line. `white-space: nowrap` guarantees the text
+ * never wraps; the fitter shrinks the font instead.
+ */
+.message {
+  --message-max-font-size: clamp(2.5rem, 10vw, 6rem);
+  margin: 0;
+  font-size: var(--message-max-font-size);
+  font-weight: 700;
+  /* Roomy enough for the line box to fully contain ascenders and descenders
+   * (e.g. the tails of "y") at large font sizes. */
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.notices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+}
+
+.notice {
+  margin: 0;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  background-color: var(--color-notice-bg);
+  color: var(--color-notice-text);
+}
+
+.notice[hidden] {
+  display: none;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/* Keyboard key: styled to look like a physical key using theme variables. */
+.kbd {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.35rem;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  line-height: 1.4;
+  box-shadow: 0 1px 0 1px var(--color-border);
+}
+
+/*
+ * Footer: compact, muted controls pinned to the bottom of the page so they do
+ * not compete with the answer (Requirements 5, 6).
+ */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-align: left;
+}
+
+/* Kept in the DOM (controller populates/reads it) but hidden from view. */
+.control--hidden {
+  display: none;
+}
+
+.control__label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.control__input {
+  min-width: 8.5rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.control__input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/*
+ * Share row: pick a forced answer (Yes/No) then Share the current URL with
+ * ?answer=yes|no. Sits under the hint, above the footer.
+ *
+ * Button states are driven entirely by the controller via attributes/classes:
+ *   - Each .answer-btn carries aria-pressed="true|false". The chosen button is
+ *     aria-pressed="true" (SELECTED); the other is aria-pressed="false".
+ *   - When a selection is active, the controller adds the class `is-choosing`
+ *     to the .share__answers container. This dims the non-selected button.
+ *   - #answer-yes / #answer-no expose data-answer="yes|no" for the controller.
+ *   - #share-button triggers the share/copy; #share-status shows transient
+ *     feedback and is toggled via the `hidden` attribute.
+ *
+ * All colors use the theme variables so light and dark themes both look right.
+ */
+.share {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.share__label {
+  color: var(--color-text-muted);
+}
+
+.share__answers {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+/*
+ * Yes/No toggle buttons. The neutral (default) state is intentionally plain —
+ * a muted, keycap-like outline with no green/red tint — so before any pick
+ * both buttons look identical and subtle. Color appears only once a selection
+ * is active (the controller adds `is-choosing` to the container):
+ *   - Neutral: muted text on a bordered surface, like `.kbd`. No hue.
+ *   - Selected (is-choosing + aria-pressed="true"): filled solid with the
+ *     answer's color (green for Yes, red for No).
+ *   - Not-selected while the other is selected (is-choosing +
+ *     aria-pressed="false"): stays plain/muted, just dimmed via opacity.
+ */
+.answer-btn {
+  cursor: pointer;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 400;
+  transition: background-color 0.15s, color 0.15s, opacity 0.15s, border-color 0.15s;
+}
+
+.answer-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/* SELECTED (only while choosing): filled solid with the answer's color. Using
+ * `.is-choosing` + id + attribute selectors keeps specificity high enough to
+ * win over the plain `.answer-btn` neutral rule above. */
+.share__answers.is-choosing #answer-yes[aria-pressed="true"] {
+  background: var(--color-yes);
+  color: var(--color-yes-contrast);
+  border-color: var(--color-yes);
+  font-weight: 600;
+}
+
+.share__answers.is-choosing #answer-no[aria-pressed="true"] {
+  background: var(--color-no);
+  color: var(--color-no-contrast);
+  border-color: var(--color-no);
+  font-weight: 600;
+}
+
+/* NOT-SELECTED WHILE THE OTHER IS SELECTED: stays plain/muted, just dimmed.
+ * The controller adds `is-choosing` to the container when a selection exists. */
+.share__answers.is-choosing .answer-btn[aria-pressed="false"] {
+  opacity: 0.5;
+}
+
+.share__arrow {
+  color: var(--color-text-muted);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* Share action: a plain, neutral button (no accent fill). */
+.share-btn {
+  cursor: pointer;
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.share-btn:hover {
+  border-color: var(--color-text-muted);
+}
+
+.share-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/*
+ * Transient confirmation ("Copied to clipboard"), success-toned and muted.
+ * Absolutely positioned (out of the flex flow) and right-aligned just past the
+ * Share button, so revealing/hiding it never re-centers or shifts the share
+ * controls. The fade is driven by the `is-visible` class (opacity 0 -> 1 -> 0)
+ * rather than layout, so it can animate. It is non-interactive
+ * (pointer-events: none) and never wraps (white-space: nowrap). The initial
+ * `hidden` attribute set in index.html still hides it via the UA style; the
+ * controller clears `hidden` on first show and drives visibility with
+ * `is-visible` thereafter.
+ */
+.share__status {
+  position: absolute;
+  left: 100%;
+  margin-left: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  font-size: 0.85rem;
+  color: var(--color-notice-text);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.share__status.is-visible {
+  opacity: 1;
+}
+
+/*
+ * "Need help?" link on the main page and "← Back" link on the help page.
+ * Both are anchors styled as a subtle, neutral button (matching .share-btn),
+ * so they read as calm actions that do not compete with the answer.
+ */
+.need-help,
+.back-button {
+  display: inline-block;
+  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
+  padding: 0.4rem 1rem;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.need-help:hover,
+.back-button:hover {
+  border-color: var(--color-text-muted);
+}
+
+.need-help:focus-visible,
+.back-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/*
+ * Help page (/needhelp) layout. Overrides the vertically-centered .stage so the
+ * book list can top-align and scroll rather than being force-centered.
+ */
+.stage--help {
+  justify-content: flex-start;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  gap: 1rem;
+}
+
+.help-intro {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* The list of book recommendation cards. */
+.book-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 40rem;
+  text-align: left;
+}
+
+.book {
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--color-surface);
+}
+
+.book__link {
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+
+.book__link:hover {
+  text-decoration: underline;
+}
+
+.book__author {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  margin-top: 0.15rem;
+}
+
+.book__blurb {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin: 0.4rem 0 0;
+  line-height: 1.35;
+}

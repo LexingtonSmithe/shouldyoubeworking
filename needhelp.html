@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Need Help? — Should You Be Working?</title>
+    <!-- Prevents the dark-mode flash of white when navigating between pages. -->
+    <script>
+      // Set the theme before first paint to avoid a flash of the wrong theme when
+      // navigating between pages. Mirrors the app's resolve order: a valid stored
+      // theme wins, else the OS color-scheme preference. Fully guarded so storage
+      // or matchMedia failures never break the page. The module controllers later
+      // re-apply the same theme (no visible change).
+      (function () {
+        try {
+          var theme = null;
+          try {
+            var raw = localStorage.getItem("sybw:preferences");
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              if (parsed && (parsed.theme === "light" || parsed.theme === "dark")) {
+                theme = parsed.theme;
+              }
+            }
+          } catch (e) { /* ignore storage/parse errors */ }
+          if (!theme) {
+            theme =
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.dataset.theme = theme;
+        } catch (e) { /* leave the CSS default */ }
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main id="needhelp-app" class="app">
+      <!-- Top bar: holds the always-visible Back link on the left and the theme
+           toggle on the right. The toggle emoji is set at runtime by the
+           controller (renderThemeToggle); 🌙 matches the light default. -->
+      <div class="topbar topbar--help">
+        <a href="/" id="back-button" class="back-button">← Back</a>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Toggle light and dark theme"
+          title="Toggle theme"
+        >🌙</button>
+      </div>
+
+      <!-- Stage: top-aligned help content (overrides the centered main stage). -->
+      <div class="stage stage--help">
+        <h1 class="question">Need help?</h1>
+        <p class="help-intro">A few books on getting your work–life balance back.</p>
+        <!-- Populated at runtime from src/data/books.ts. -->
+        <ul id="book-list" class="book-list"></ul>
+      </div>
+
+      <script type="module" src="/src/needhelp.ts"></script>
+    </main>
+  </body>
+</html>
